@@ -23,6 +23,11 @@
   emailInput.placeholder = 'nombre@ejemplo.com';
   emailInput.autocomplete = 'email';
 
+  emailInput.addEventListener('input', () => {
+    emailInput.style.borderColor =
+      emailInput.value && !emailInput.checkValidity() ? '#c00000' : '#777777';
+  });
+
   const ctaLink = document.createElement('a');
   ctaLink.href =
     'https://www.vueling.com/es/servicios-vueling/mas-servicios-vueling/newsletter-vuela';
