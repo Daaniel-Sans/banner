@@ -13,6 +13,22 @@
   description.textContent =
     'Suscríbete a la newsletter y descubre ofertas y novedades.';
 
-  popup.append(title, description);
+  const emailLabel = document.createElement('label');
+  emailLabel.htmlFor = 'vueling-newsletter-email';
+  emailLabel.textContent = 'Tu correo electrónico';
+
+  const emailInput = document.createElement('input');
+  emailInput.id = 'vueling-newsletter-email';
+  emailInput.type = 'email';
+  emailInput.placeholder = 'nombre@ejemplo.com';
+  emailInput.autocomplete = 'email';
+
+  const ctaLink = document.createElement('a');
+  ctaLink.href =
+    'https://www.vueling.com/es/servicios-vueling/mas-servicios-vueling/newsletter-vuela';
+  ctaLink.textContent = 'Descubre la newsletter';  
+ 
+  popup.append(title, description, emailLabel, emailInput, ctaLink);
   document.body.append(popup);
 })();
+
