@@ -26,9 +26,17 @@
   const ctaLink = document.createElement('a');
   ctaLink.href =
     'https://www.vueling.com/es/servicios-vueling/mas-servicios-vueling/newsletter-vuela';
-  ctaLink.textContent = 'Descubre la newsletter';  
+  ctaLink.textContent = 'Descubre la newsletter';
+
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.textContent = '×';
+  closeButton.setAttribute('aria-label', 'Cerrar banner');
+  closeButton.addEventListener('click', () => {
+    popup.remove();
+  });
  
-  popup.append(title, description, emailLabel, emailInput, ctaLink);
+  popup.append(closeButton, title, description, emailLabel, emailInput, ctaLink);
   document.body.append(popup);
 })();
 
