@@ -34,6 +34,9 @@
       position: fixed;
       right: 24px;
       bottom: 24px;
+      transform: translateX(calc(100% + 24px));
+      visibility: hidden;
+      opacity: 0;
       z-index: 9999;
       box-sizing: border-box;
       width: min(360px, calc(100vw - 32px));
@@ -108,7 +111,17 @@
   });
  
   popup.append(closeButton, title, description, emailLabel, emailInput, ctaLink);
+  
   document.head.append(styles);
+  popup.style.transition = 'transform 500ms ease, opacity 500ms ease';
   document.body.append(popup);
+
+  window.setTimeout(() => {
+    popup.style.visibility = 'visible';
+    requestAnimationFrame(() => {
+      popup.style.transform = 'translateX(0)';
+      popup.style.opacity = '1';
+    });
+  }, 3000);
 })();
 
